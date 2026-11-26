@@ -158,7 +158,13 @@ docker compose up --build
 
 ## 📸 Screenshots
 
-> *Tip: Add screenshots of the running Task Manager UI and `kubectl get all,pvc,ingress -n taskmanager` output here!*
+### Deployed Task Manager UI
+
+![Deployed Task Manager UI](screenshots/UI_Deployed.png)
+
+### Minikube Namespace Dashboard
+
+![Minikube namespace dashboard](screenshots/Minikube%20NS%20Dashboard.png)
 
 ---
 

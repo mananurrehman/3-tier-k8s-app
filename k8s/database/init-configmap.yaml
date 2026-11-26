@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init-sql
+  namespace: taskmanager
+data:
+  init.sql: |
+    -- Create the tasks table
+    CREATE TABLE IF NOT EXISTS tasks (
+      id          SERIAL PRIMARY KEY,
+      title       VARCHAR(255) NOT NULL,
+      completed   BOOLEAN      NOT NULL DEFAULT FALSE,
+      created_at  TIMESTAMP    NOT NULL DEFAULT NOW()
+    );
+
+    -- Seed initial tasks only if table is empty
+    INSERT INTO tasks (title)
+    SELECT title FROM (VALUES
+      ('Learn Kubernetes basics'),
+      ('Build a 3-tier application'),
+      ('Write Kubernetes manifests'),
+      ('Deploy app to Minikube'),
+      ('Push project to GitHub')
+    ) AS v(title)
+    WHERE NOT EXISTS (SELECT 1 FROM tasks);

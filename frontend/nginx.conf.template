@@ -1,0 +1,42 @@
+# Nginx config template for the frontend container.
+#
+# ${BACKEND_HOST} and ${BACKEND_PORT} are substituted at container
+# startup by nginx:alpine's built-in envsubst support.
+#
+# Docker Compose sets: BACKEND_HOST=backend,        BACKEND_PORT=3000
+# Kubernetes sets:     BACKEND_HOST=backend-service, BACKEND_PORT=3000
+
+server {
+    listen 80;
+    server_name _;
+
+    root  /usr/share/nginx/html;
+    index index.html;
+
+    # ── React SPA routing ──────────────────────────────────
+    # For any path that isn't a real file, serve index.html
+    # This allows React Router to handle client-side navigation
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # ── API proxy ──────────────────────────────────────────
+    # All /api requests are forwarded to the backend service.
+    # The browser thinks it's talking to the same origin —
+    # no CORS issues, no hardcoded backend URL in React.
+    location /api {
+        proxy_pass         http://${BACKEND_HOST}:${BACKEND_PORT};
+        proxy_http_version 1.1;
+        proxy_set_header   Host              $host;
+        proxy_set_header   X-Real-IP         $remote_addr;
+        proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+    }
+
+    # ── Cache static assets ────────────────────────────────
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+}

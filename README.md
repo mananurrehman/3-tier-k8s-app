@@ -121,6 +121,15 @@ kubectl port-forward svc/frontend-service -n taskmanager 8080:80
 # Open http://localhost:8080 in your browser
 ```
 
+**Access from WSL in the background (alternative):**
+```bash
+nohup kubectl port-forward svc/frontend-service -n taskmanager 8080:80 > /tmp/pf.log 2>&1 &
+# Open http://localhost:8080 in your browser
+
+# Stop the port-forward
+pkill -f "kubectl port-forward"
+```
+
 **Test Ingress routing directly:**
 ```bash
 curl -H "Host: taskmanager.local" http://$(minikube ip)/api/health

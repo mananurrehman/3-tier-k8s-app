@@ -170,7 +170,7 @@ docker compose up --build
 
 ## 👤 Author
 
-**Manan Ur Rehman - DevOps Engineer**
+### Manan Ur Rehman - DevOps Engineer
 - Docker Hub: [mananurrehman](https://hub.docker.com/u/mananurrehman)
 - GitHub: [mananurrehman](https://github.com/mananurrehman)
 - LinkedIn: [mananurrehman](https://www.linkedin.com/in/mananurrehman/)

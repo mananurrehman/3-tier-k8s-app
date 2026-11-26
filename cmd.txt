@@ -1,5 +1,6 @@
+To start tunnel on WSL to access the frontend: 
 nohup kubectl port-forward svc/frontend-service -n taskmanager 8080:80 > /tmp/pf.log 2>&1 &
 
-to stop: pkill -f "kubectl port-forward"
+To stop: pkill -f "kubectl port-forward"
 
   
